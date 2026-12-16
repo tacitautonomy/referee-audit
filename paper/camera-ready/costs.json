@@ -1,0 +1,21 @@
+{
+ "source": "corpus_out/box_parquet/kdd_sprint_v0_rollouts.parquet",
+ "usd_per_gpu_hour": 0.89,
+ "n_episodes": 4400,
+ "judges": {
+  "led_v0": {
+   "n": 4400,
+   "gpu_seconds_per_episode_mean": 10.8334,
+   "gpu_seconds_per_episode_median": 7.5999,
+   "wall_seconds_per_episode_mean": 10.8334,
+   "usd_per_1000_episodes": 2.6783
+  },
+  "vlm": {
+   "n": 4400,
+   "gpu_seconds_per_episode_mean": 0.3154,
+   "gpu_seconds_per_episode_median": 0.2957,
+   "wall_seconds_per_episode_mean": 0.3154,
+   "usd_per_1000_episodes": 0.078
+  }
+ }
+}

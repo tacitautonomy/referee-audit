@@ -1,0 +1,12 @@
+policy,suite,n,n_fail,base_rate,recall@10%,recall@20%,recall@30%,review%_100%recall
+groot_n15_libero,libero_10,250,79,0.316,0.291,0.481,0.608,88.8
+groot_n15_libero,libero_goal,250,225,0.9,0.111,0.222,0.333,99.2
+groot_n15_libero,libero_object,250,10,0.04,0.8,0.9,1.0,27.2
+groot_n15_libero,libero_spatial,250,43,0.172,0.465,0.651,0.837,52.8
+openvla_libero,libero_10,250,117,0.468,0.214,0.402,0.556,89.6
+openvla_libero,libero_goal,250,69,0.276,0.362,0.667,0.812,86.4
+openvla_libero,libero_object,250,24,0.096,0.667,0.958,1.0,21.2
+openvla_libero,libero_spatial,250,44,0.176,0.455,0.682,0.841,53.6
+pi05_libero,libero_10,500,30,0.06,0.7,0.8,0.833,83.8
+pi05_libero,libero_goal,500,14,0.028,0.857,0.857,0.857,46.4
+pi05_libero,libero_spatial,500,12,0.024,0.667,0.917,0.917,35.8

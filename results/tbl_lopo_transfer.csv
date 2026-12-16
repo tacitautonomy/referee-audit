@@ -1,0 +1,4 @@
+held_out,n_test,bins_hit,ECE,monotone_on_heldout,max_bin_gap
+openvla_libero,1000,10,0.083,True,0.282
+pi05_libero,2000,10,0.189,False,0.609
+groot_n15_libero,1000,10,0.146,False,0.327

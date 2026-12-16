@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "referee"
+version = "0.0.1"
+description = "Neutral, cost-calibrated evaluation of robot policies (latent / VLM / generative judges)"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14.0",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "imageio[ffmpeg]>=2.31",
+    "einops>=0.7",
+]
+
+# Heavy/finicky deps are installed separately in README order:
+# torch (CUDA build for your box), LIBERO (from source), lerobot, transformers>=4.45 (Qwen2.5-VL), vjepa2 (from source or HF hub)
+
+[project.optional-dependencies]
+judges = ["torch>=2.3", "transformers>=4.45", "accelerate>=0.30"]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8.0", "matplotlib>=3.8"]
+
+[project.scripts]
+referee = "referee.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["referee*"]

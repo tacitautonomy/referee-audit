@@ -1,0 +1,17 @@
+policy,suite,n_fail,lss,vlm,hyb_rankavg,hyb_w(w=0.87)
+groot_n15_libero,libero_10,79,0.779,0.765,0.916,0.812
+groot_n15_libero,libero_goal,225,0.838,0.772,0.88,0.86
+groot_n15_libero,libero_object,10,0.958,0.941,0.986,0.977
+groot_n15_libero,libero_spatial,43,0.915,0.657,0.83,0.907
+openvla_libero,libero_10,117,0.787,0.822,0.927,0.822
+openvla_libero,libero_goal,69,0.916,0.756,0.896,0.924
+openvla_libero,libero_object,24,0.971,0.944,0.981,0.982
+openvla_libero,libero_spatial,44,0.918,0.761,0.87,0.919
+pi05_libero,libero_10,30,0.892,0.739,0.931,0.907
+pi05_libero,libero_goal,14,0.947,0.556,0.852,0.927
+pi05_libero,libero_object,2,,,,
+pi05_libero,libero_spatial,12,0.907,0.656,0.831,0.897
+smolvla_base_zeroshot,libero_10,100,,,,
+smolvla_base_zeroshot,libero_goal,100,,,,
+smolvla_base_zeroshot,libero_object,100,,,,
+smolvla_base_zeroshot,libero_spatial,100,,,,

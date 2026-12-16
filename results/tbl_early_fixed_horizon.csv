@@ -1,0 +1,17 @@
+policy,suite,n_fail,auroc_first15w,excluded_short_eps
+groot_n15_libero,libero_10,79,0.539,0
+groot_n15_libero,libero_goal,225,0.5,5
+groot_n15_libero,libero_object,10,0.756,0
+groot_n15_libero,libero_spatial,43,0.8,28
+openvla_libero,libero_10,117,0.601,0
+openvla_libero,libero_goal,69,0.541,34
+openvla_libero,libero_object,24,0.729,0
+openvla_libero,libero_spatial,44,0.653,19
+pi05_libero,libero_10,30,0.636,0
+pi05_libero,libero_goal,14,0.791,103
+pi05_libero,libero_object,2,,0
+pi05_libero,libero_spatial,12,0.746,47
+smolvla_base_zeroshot,libero_10,100,,0
+smolvla_base_zeroshot,libero_goal,100,,0
+smolvla_base_zeroshot,libero_object,100,,0
+smolvla_base_zeroshot,libero_spatial,100,,0

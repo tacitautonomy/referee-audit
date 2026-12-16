@@ -1,0 +1,79 @@
+# REFEREE sprint experiment config — KDD 2027 Cycle 1
+# One file governs collect / score / analyze / export. Protocol: see PROTOCOL.md (v0.1).
+
+run_name: kdd_sprint_v0
+protocol_version: "0.1"
+output_dir: corpus_out/
+video_dir: videos/
+seed_base: 20260710          # seeds fixed BEFORE rollouts (Protocol §2.2)
+
+policies:
+  openvla_libero:
+    adapter: openvla
+    # DECISION (Jul 13): official OpenVLA checkpoints, NOT the OFT variants originally listed.
+    # Two reasons: (1) OFT inference needs the openvla-oft repo's custom decoding path
+    # (action chunks / continuous head) — plain transformers predict_action() doesn't apply;
+    # (2) OFT succeeds ~95%+, starving the corpus of failures — LSS needs failures to judge.
+    # Official checkpoints match the eval code we ported 1:1 and have published numbers below.
+    checkpoints:
+      libero_spatial: openvla/openvla-7b-finetuned-libero-spatial
+      libero_object:  openvla/openvla-7b-finetuned-libero-object
+      libero_goal:    openvla/openvla-7b-finetuned-libero-goal
+      libero_10:      openvla/openvla-7b-finetuned-libero-10
+    published_success:        # OpenVLA LIBERO numbers as cited in the OFT paper's baseline table
+      libero_spatial: 84.7    # VERIFIED Jul 24 vs OFT paper (arXiv 2502.19645) + reprints (GeoAlign, VLAFlow); avg 76.5
+      libero_object: 88.4     # VERIFIED Jul 24 (same sources)
+      libero_goal: 79.2       # VERIFIED Jul 24 (same sources)
+      libero_10: 53.7         # VERIFIED Jul 24 (same sources)
+  pi05_libero:
+    adapter: lerobot
+    checkpoint: lerobot/pi05_libero_finetuned
+  smolvla_libero:
+    adapter: lerobot
+    checkpoint: lerobot/smolvla_base   # INTEGRATION: swap for a LIBERO-finetuned variant if available
+
+env:
+  name: libero
+  suites: [libero_spatial, libero_object, libero_goal, libero_10]
+  tasks_per_suite: 10
+  episodes_per_task: 25      # LADDER INVOKED Jul 13: 50 -> 25 (50 = ~22h/policy at measured 40s/ep;
+                             # 25 = ~11h, overnight-feasible, 250 eps/suite still ample for AUROC)
+  max_steps: 520             # ceiling only; per-suite caps in envs.py govern (520 = libero_10's
+                             # reference cap. Jul 13-14 corpus ran libero_10 at 500 — 20 steps
+                             # short of reference; disclosed in paper protocol section)
+  image_key: agentview_image
+  fps: 20
+
+judges:
+  lss:                        # Latent Surprise Score — the core contribution
+    engine: vjepa2
+    variant: vit-l            # start ViT-L; ablate vit-h / AC variant if time
+    action_conditioned: false # flip to true for V-JEPA 2-AC ablation
+    window_frames: 16         # context window fed to encoder
+    horizon_frames: 8         # how far ahead the predictor forecasts
+    stride: 4
+    error_metric: cosine      # cosine spreads static->franken 18% vs l2's 1.5% (probe, Jul 14); ablation: l2
+    patch_topk_frac: 0.10     # mean over top-10% most-surprised patches (failures are local); 1.0 = plain mean
+    features: [mean, max, early_mean, spike_count, curve_auc]
+    early_window_frac: 0.5    # "early" = first half of episode
+  vlm:
+    model: Qwen/Qwen3-VL-8B-Instruct   # chosen Jul 15 (web-verified): current-gen open VLM,
+                                       # ~19GB bf16 fits A100-40G, native transformers>=4.57.
+                                       # Ablation candidate: Qwen2.5-VL-7B (literature continuity)
+    n_frames: 8               # uniformly sampled; ablation: final-frame-only
+    prompt_version: v2        # v2 = one-word answer + logit readout (v1 verbalized confidence
+                              # was degenerate: constant "NO/30" — see NOTES Jul 16)
+  generative:                 # GATE 2 — enabled only if running by Jul 15 noon (Playbook)
+    enabled: false
+    world_model: nvidia/dreamdojo-2b   # INTEGRATION: exact hub id from NVIDIA/DreamDojo repo
+    scorer: vlm               # imagined rollout scored by the VLM judge
+
+analysis:
+  gate1_auroc_threshold: 0.70   # Playbook Gate 1
+  bootstrap_iters: 2000
+  calibration_bins: 10
+  gpu_dollar_per_hour: 0.89     # provider on-demand list price, USD, A100 40GB (corrected Jul 24; 1.49 was the 80GB-variant rate set at provisioning)
+
+external_validity:              # published real-robot anchors (fill during Days 6-7)
+  robochallenge_table30: {}     # policy_id -> published success
+  roboarena_elo: {}
